@@ -2,7 +2,7 @@
 
 A full-featured grocery store billing and management system built as a college project. Dark, terminal-inspired admin panel with real-time inventory, POS-style billing, and sales reporting — no backend server required.
 
-**Live demo:** _add your GitHub Pages link here after deploying_
+**Live demo:** https://smart-grocery-billing-system.vercel.app/
 
 ---
 
