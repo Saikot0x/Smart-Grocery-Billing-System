@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products — Smart Grocery</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">SG</div>
+      <div class="brand-name">Smart Grocery<small>ADMIN PANEL</small></div>
+    </div>
+
+    <div class="nav-group-label">Menu</div>
+    <a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a href="products.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Products</a>
+    <a href="categories.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41L11 3.83A2 2 0 0 0 9.59 3.24L3 3v6.59a2 2 0 0 0 .59 1.41l9.58 9.58a2 2 0 0 0 2.83 0l5.59-5.59a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Categories</a>
+    <a href="customers.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers</a>
+
+    <div class="nav-group-label">Sales</div>
+    <a href="billing.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Billing</a>
+    <a href="reports.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Reports</a>
+
+    <div class="nav-group-label">Account</div>
+    <a href="#" class="nav-link" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="flex gap-12">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div class="topbar-title">Products</div>
+      </div>
+      <div class="topbar-right">
+        <div class="user-pill">
+          <div class="avatar" id="currentUserAvatar">A</div>
+          <span id="currentUserName">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>All Products</h2>
+          <div class="flex gap-8">
+            <input type="text" id="productSearch" placeholder="Search products..." style="background:var(--bg-surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;color:var(--text-primary);font-size:13px;width:200px">
+            <button class="btn btn-primary btn-sm" id="addProductBtn">+ Add Product</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="grid">
+            <thead>
+              <tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Unit</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div class="modal-backdrop" id="productModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="productModalTitle">Add Product</h3>
+      <button class="close-x" onclick="closeModal('productModal')">✕</button>
+    </div>
+    <form id="productForm">
+      <div class="modal-body">
+        <div class="field">
+          <label>Product Image</label>
+          <div class="image-upload-row">
+            <div class="img-preview" id="productImagePreview">No image</div>
+            <div class="image-upload-actions">
+              <label for="productImageInput" class="btn btn-ghost btn-sm" style="cursor:pointer">Choose Image</label>
+              <input type="file" id="productImageInput" accept="image/*" style="display:none">
+              <button type="button" class="btn btn-ghost btn-sm" id="removeImageBtn">Remove</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="productName">Product Name</label>
+          <input type="text" id="productName" required placeholder="e.g. Basmati Rice 1kg">
+        </div>
+        <div class="field">
+          <label for="productCategory">Category</label>
+          <select id="productCategory"></select>
+        </div>
+        <div class="field">
+          <label for="productPrice">Price (৳)</label>
+          <input type="number" id="productPrice" min="0" step="0.01" required>
+        </div>
+        <div class="field">
+          <label for="productStock">Stock Quantity</label>
+          <input type="number" id="productStock" min="0" required>
+        </div>
+        <div class="field">
+          <label for="productUnit">Unit</label>
+          <input type="text" id="productUnit" placeholder="pcs / kg / ltr" value="pcs">
+        </div>
+        <div class="field">
+          <label for="productLowStock">Low Stock Alert Threshold</label>
+          <input type="number" id="productLowStock" min="0" value="5">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('productModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/products.js"></script>
+<script>
+  requireAuth(() => initProducts());
+</script>
+</body>
+</html>

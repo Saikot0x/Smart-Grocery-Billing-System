@@ -1,0 +1,206 @@
+/* ============================================================
+   Dashboard-specific + Billing/Invoice styles
+   ============================================================ */
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .dash-grid { grid-template-columns: 1fr; }
+}
+
+/* Bar chart (last 7 days sales) — plain divs, no chart library needed */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 160px;
+  padding: 10px 4px 0;
+}
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.bar-fill {
+  width: 100%;
+  max-width: 34px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-dim));
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 0 12px var(--accent-glow);
+  min-height: 3px;
+  transition: height .4s ease;
+}
+.bar-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.activity-list { display: flex; flex-direction: column; }
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13px;
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.activity-item .amount { margin-left: auto; font-family: var(--font-mono); color: var(--accent); }
+
+.top-products { display: flex; flex-direction: column; gap: 10px; }
+.top-product-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.top-product-row .rank {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.top-product-row .qty { margin-left: auto; color: var(--text-dim); font-family: var(--font-mono); font-size: 12px; }
+
+/* ============================================================
+   Billing screen — POS-style split layout
+   ============================================================ */
+.pos-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .pos-grid { grid-template-columns: 1fr; }
+}
+
+.product-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.pick-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color .12s ease, transform .12s ease;
+}
+.pick-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.pick-card .pick-thumb {
+  width: 100%;
+  aspect-ratio: 1.4;
+  border-radius: 6px;
+  background-color: var(--bg-elevated);
+  background-size: cover;
+  background-position: center;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+.pick-card .name { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.pick-card .price { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
+.pick-card .stock { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+
+.cart-panel {
+  position: sticky;
+  top: 78px;
+}
+.cart-items { max-height: 320px; overflow-y: auto; }
+.cart-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13px;
+}
+.cart-row .cname { flex: 1; }
+.cart-row .cqty {
+  width: 48px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+  border-radius: 5px;
+  padding: 4px 6px;
+  font-family: var(--font-mono);
+  text-align: center;
+}
+.cart-row .cprice { font-family: var(--font-mono); width: 64px; text-align: right; color: var(--text-muted); }
+.cart-row .cremove { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 15px; }
+
+.cart-totals { padding-top: 12px; margin-top: 8px; border-top: 1px dashed var(--line); font-family: var(--font-mono); font-size: 13px; }
+.cart-totals .row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--text-muted); }
+.cart-totals .row.grand { color: var(--accent); font-size: 17px; font-weight: 700; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; }
+
+/* ============================================================
+   Invoice (printable receipt)
+   ============================================================ */
+.invoice-sheet {
+  background: #0e141c;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+.invoice-sheet .inv-head { text-align: center; margin-bottom: 14px; }
+.invoice-sheet .inv-logo {
+  width: 40px; height: 40px;
+  margin: 0 auto 8px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent), var(--violet));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: #04140e;
+}
+.invoice-sheet .inv-head .shop { font-family: var(--font-display); font-size: 18px; color: var(--accent); }
+.invoice-sheet .inv-meta { display: flex; justify-content: space-between; color: var(--text-dim); margin-bottom: 10px; }
+.invoice-sheet hr { border: none; border-top: 1px dashed var(--line); margin: 10px 0; }
+.invoice-sheet table { width: 100%; border-collapse: collapse; }
+.invoice-sheet table th {
+  padding: 4px 0 6px;
+  color: var(--text-dim);
+  font-weight: 600;
+  border-bottom: 1px dashed var(--line);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.invoice-sheet table td { padding: 5px 0; }
+.invoice-sheet .inv-total { display: flex; justify-content: space-between; font-weight: 700; color: var(--accent); font-size: 14px; margin-top: 6px; }
+.invoice-sheet .inv-foot { text-align: center; color: var(--text-dim); margin-top: 14px; }
+
+@media print {
+  body * { visibility: hidden; }
+  #printArea, #printArea * { visibility: visible; }
+  #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+  .invoice-sheet { border: none; }
+}

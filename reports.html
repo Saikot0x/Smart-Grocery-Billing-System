@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports — Smart Grocery</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">SG</div>
+      <div class="brand-name">Smart Grocery<small>ADMIN PANEL</small></div>
+    </div>
+
+    <div class="nav-group-label">Menu</div>
+    <a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a href="products.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Products</a>
+    <a href="categories.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41L11 3.83A2 2 0 0 0 9.59 3.24L3 3v6.59a2 2 0 0 0 .59 1.41l9.58 9.58a2 2 0 0 0 2.83 0l5.59-5.59a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Categories</a>
+    <a href="customers.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers</a>
+
+    <div class="nav-group-label">Sales</div>
+    <a href="billing.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Billing</a>
+    <a href="reports.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Reports</a>
+
+    <div class="nav-group-label">Account</div>
+    <a href="#" class="nav-link" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="flex gap-12">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div class="topbar-title">Sales Reports</div>
+      </div>
+      <div class="topbar-right">
+        <div class="user-pill">
+          <div class="avatar" id="currentUserAvatar">A</div>
+          <span id="currentUserName">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="panel mb-16">
+        <div class="panel-body flex gap-12" style="flex-wrap:wrap">
+          <div class="field" style="margin:0">
+            <label for="reportFrom">From</label>
+            <input type="date" id="reportFrom">
+          </div>
+          <div class="field" style="margin:0">
+            <label for="reportTo">To</label>
+            <input type="date" id="reportTo">
+          </div>
+          <button class="btn btn-primary" id="runReportBtn" style="align-self:flex-end">Run Report</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Sales</div>
+          <div class="stat-value accent" id="statTotalSales">৳0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Bills</div>
+          <div class="stat-value" id="statTotalBills">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Average Bill</div>
+          <div class="stat-value violet" id="statAvgBill">৳0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Items Sold</div>
+          <div class="stat-value" id="statItemsSold">0</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><h2>Sales by Day</h2></div>
+          <div class="panel-body">
+            <div class="bar-chart" id="barChart"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Top Products</h2></div>
+          <div class="panel-body">
+            <div class="top-products" id="topProductsWrap"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <div class="panel-head"><h2>Bills</h2></div>
+        <div class="table-wrap">
+          <table class="grid">
+            <thead><tr><th>Bill No</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th></tr></thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/reports.js"></script>
+<script>
+  requireAuth(() => initReports());
+</script>
+</body>
+</html>
