@@ -14,13 +14,13 @@
    ============================================================ */
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBOs356jzFp5gaeJHKzOUGilUzJPQQrfPM",
-  authDomain: "smart-grocery-6032c.firebaseapp.com",
-  databaseURL: "https://smart-grocery-6032c-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "smart-grocery-6032c",
-  storageBucket: "smart-grocery-6032c.firebasestorage.app",
-  messagingSenderId: "963176940299",
-  appId: "1:963176940299:web:762aec19a7f4773373180e"
+  apiKey: "#####",
+  authDomain: "####",
+  databaseURL: "####",
+  projectId: "####",
+  storageBucket: "####",
+  messagingSenderId: "####",
+  appId: "####"
 };
 
 firebase.initializeApp(firebaseConfig);
